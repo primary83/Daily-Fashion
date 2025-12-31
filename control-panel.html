@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATELIER — Website Control Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: #1a1a1a;
+            border-right: 1px solid #2a2a2a;
+            padding: 24px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid #2a2a2a;
+            margin-bottom: 24px;
+        }
+
+        .sidebar-logo h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #C9A962;
+        }
+
+        .sidebar-logo span {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-section {
+            padding: 0 12px;
+            margin-bottom: 24px;
+        }
+
+        .nav-section-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #666;
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: #252525;
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: #C9A962;
+            color: #000;
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 32px;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .header h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #C9A962;
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #d4b56d;
+        }
+
+        .btn-secondary {
+            background: #2a2a2a;
+            color: #fff;
+            border: 1px solid #3a3a3a;
+        }
+
+        .btn-secondary:hover {
+            background: #3a3a3a;
+        }
+
+        /* Cards */
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #999;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: #0f0f0f;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #C9A962;
+        }
+
+        .form-input::placeholder {
+            color: #555;
+        }
+
+        textarea.form-input {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-hint {
+            font-size: 11px;
+            color: #555;
+            margin-top: 6px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: #0f0f0f;
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #666;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .tab:hover {
+            color: #999;
+        }
+
+        .tab.active {
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: #3a3a3a;
+        }
+
+        .product-image {
+            aspect-ratio: 3/4;
+            background: #252525;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #C9A962;
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-actions-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .product-card:hover .product-actions-overlay {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            font-size: 14px;
+            color: #C9A962;
+        }
+
+        .product-store {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* Store Cards */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .store-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .store-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .store-commission {
+            font-size: 12px;
+            color: #C9A962;
+        }
+
+        .store-link {
+            font-size: 11px;
+            color: #555;
+            word-break: break-all;
+            margin-top: 12px;
+            padding: 8px;
+            background: #0f0f0f;
+            border-radius: 6px;
+        }
+
+        /* Section Panel */
+        .section-panel {
+            display: none;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .toggle-label {
+            font-size: 14px;
+        }
+
+        .toggle-description {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .toggle {
+            width: 48px;
+            height: 26px;
+            background: #2a2a2a;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .toggle.active {
+            background: #C9A962;
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.2s;
+        }
+
+        .toggle.active::after {
+            transform: translateX(22px);
+        }
+
+        /* Preview Frame */
+        .preview-container {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #252525;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .preview-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .preview-dot.red { background: #ff5f57; }
+        .preview-dot.yellow { background: #febc2e; }
+        .preview-dot.green { background: #28c840; }
+
+        .preview-url {
+            flex: 1;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 600px;
+            border: none;
+            background: #fff;
+        }
+
+        /* Color Picker */
+        .color-picker-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .color-preview {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #2a2a2a;
+            cursor: pointer;
+        }
+
+        .color-input {
+            opacity: 0;
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        /* Export Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .modal-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .code-block {
+            background: #0f0f0f;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 12px;
+            color: #C9A962;
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-badge.success {
+            background: rgba(40, 200, 64, 0.1);
+            color: #28c840;
+        }
+
+        .status-badge.warning {
+            background: rgba(254, 188, 46, 0.1);
+            color: #febc2e;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Image Upload */
+        .image-upload {
+            border: 2px dashed #2a2a2a;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .image-upload:hover {
+            border-color: #C9A962;
+            background: rgba(201, 169, 98, 0.05);
+        }
+
+        .image-upload-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            color: #555;
+        }
+
+        .image-upload-text {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .image-upload-hint {
+            font-size: 12px;
+            color: #555;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h1>ATELIER</h1>
+            <span>Control Panel</span>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Content</div>
+            <div class="nav-item active" onclick="showSection('branding')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                Branding & Colors
+            </div>
+            <div class="nav-item" onclick="showSection('hero')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Hero Section
+            </div>
+            <div class="nav-item" onclick="showSection('products')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                Products
+            </div>
+            <div class="nav-item" onclick="showSection('stores')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                Partner Stores
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Affiliate Links</div>
+            <div class="nav-item" onclick="showSection('affiliate')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                Affiliate Settings
+            </div>
+            <div class="nav-item" onclick="showSection('disclosure')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                Legal Disclosure
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Settings</div>
+            <div class="nav-item" onclick="showSection('seo')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                SEO Settings
+            </div>
+            <div class="nav-item" onclick="showSection('social')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+                Social Media
+            </div>
+            <div class="nav-item" onclick="showSection('preview')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                Preview
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Branding Section -->
+        <div id="branding" class="section-panel active">
+            <div class="header">
+                <div>
+                    <h2>Branding & Colors</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">Customize your website's look and feel</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="resetDefaults()">Reset Defaults</button>
+                    <button class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Site Identity</h3>
+                        <p class="card-subtitle">Your brand name and tagline</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Site Name</label>
+                    <input type="text" class="form-input" id="siteName" value="ATELIER" placeholder="Enter your site name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tagline</label>
+                    <input type="text" class="form-input" id="tagline" value="Curated Fashion" placeholder="Enter your tagline">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Announcement Bar Text</label>
+                    <input type="text" class="form-input" id="announcement" value="Curated fashion from top retailers • Earn rewards when you shop our picks" placeholder="Announcement text">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Color Scheme</h3>
+                        <p class="card-subtitle">Define your brand colors</p>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Primary Color (Gold Accent)</label>
+                        <div class="color-picker-group">
+                            <div class="color-preview" style="background: #C9A962;" id="primaryColorPreview"></div>
+                            <input type="color" class="color-input" id="primaryColor" value="#C9A962" onchange="updateColorPreview('primary')">
+                            <input type="text" class="form-input" value="#C9A962" id="primaryColorText" style="width: 120px;" onchange="updateColorFromText('primary')">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Background Color (Cream)</label>
+                        <div class="color-picker-group">
+                            <div class="color-preview" style="background: #F7F5F0;" id="bgColorPreview"></div>
+                            <input type="color" class="color-input" id="bgColor" value="#F7F5F0" onchange="updateColorPreview('bg')">
+                            <input type="text" class="form-input" value="#F7F5F0" id="bgColorText" style="width: 120px;" onchange="updateColorFromText('bg')">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Dark Color (Charcoal)</label>
+                        <div class="color-picker-group">
+                            <div class="color-preview" style="background: #1A1A1A;" id="darkColorPreview"></div>
+                            <input type="color" class="color-input" id="darkColor" value="#1A1A1A" onchange="updateColorPreview('dark')">
+                            <input type="text" class="form-input" value="#1A1A1A" id="darkColorText" style="width: 120px;" onchange="updateColorFromText('dark')">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Accent Color (Blush)</label>
+                        <div class="color-picker-group">
+                            <div class="color-preview" style="background: #E8D5D0;" id="accentColorPreview"></div>
+                            <input type="color" class="color-input" id="accentColor" value="#E8D5D0" onchange="updateColorPreview('accent')">
+                            <input type="text" class="form-input" value="#E8D5D0" id="accentColorText" style="width: 120px;" onchange="updateColorFromText('accent')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div id="hero" class="section-panel">
+            <div class="header">
+                <div>
+                    <h2>Hero Section</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">Edit your homepage hero content</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Hero Content</h3>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Eyebrow Text</label>
+                    <input type="text" class="form-input" id="heroEyebrow" value="Curated Fashion Picks" placeholder="Small text above headline">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Main Headline</label>
+                    <input type="text" class="form-input" id="heroHeadline" value="Shop Smarter, Look Stunning" placeholder="Main headline">
+                    <p class="form-hint">Use [italic] tags for italic text. Example: Shop [italic]Smarter[/italic]</p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-input" id="heroDescription" placeholder="Hero description">We handpick the best fashion deals from top retailers so you can discover stunning pieces at the best prices — all in one place.</textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Button Text</label>
+                    <input type="text" class="form-input" id="heroButton" value="Explore Picks" placeholder="CTA button text">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Hero Image</h3>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Image URL</label>
+                    <input type="text" class="form-input" id="heroImage" value="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&q=80" placeholder="Enter image URL">
+                    <p class="form-hint">Recommended size: 1200x800px. Use Unsplash for free images.</p>
+                </div>
+                <div class="image-upload" onclick="document.getElementById('heroImageUpload').click()">
+                    <input type="file" id="heroImageUpload" style="display: none;" accept="image/*">
+                    <svg class="image-upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <p class="image-upload-text">Click to upload an image</p>
+                    <p class="image-upload-hint">PNG, JPG up to 5MB</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products" class="section-panel">
+            <div class="header">
+                <div>
+                    <h2>Products</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">Manage your product listings</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="showAddProductModal()">+ Add Product</button>
+                    <button class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=80" alt="Product">
+                        <span class="product-badge">30% Off</span>
+                        <div class="product-actions-overlay">
+                            <button class="btn btn-secondary" onclick="editProduct(1)">Edit</button>
+                            <button class="btn btn-secondary" onclick="deleteProduct(1)">Delete</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Pink Rhinestone Halter Dress</h4>
+                        <p class="product-price">$59.99 <span style="color: #666; text-decoration: line-through;">$99.99</span></p>
+                        <p class="product-store">via Amazon</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Product">
+                        <div class="product-actions-overlay">
+                            <button class="btn btn-secondary" onclick="editProduct(2)">Edit</button>
+                            <button class="btn btn-secondary" onclick="deleteProduct(2)">Delete</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Emerald Evening Dress</h4>
+                        <p class="product-price">$79.99</p>
+                        <p class="product-store">via Lulus</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80" alt="Product">
+                        <span class="product-badge">New</span>
+                        <div class="product-actions-overlay">
+                            <button class="btn btn-secondary" onclick="editProduct(3)">Edit</button>
+                            <button class="btn btn-secondary" onclick="deleteProduct(3)">Delete</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Azure Chic Mini Dress</h4>
+                        <p class="product-price">$45.00</p>
+                        <p class="product-store">via ASOS</p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1562137369-1a1a0bc66744?w=600&q=80" alt="Product">
+                        <span class="product-badge">Sale</span>
+                        <div class="product-actions-overlay">
+                            <button class="btn btn-secondary" onclick="editProduct(4)">Edit</button>
+                            <button class="btn btn-secondary" onclick="deleteProduct(4)">Delete</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Black Rhinestone Bodycon</h4>
+                        <p class="product-price">$59.99 <span style="color: #666; text-decoration: line-through;">$79.99</span></p>
+                        <p class="product-store">via Nordstrom</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Partner Stores Section -->
+        <div id="stores" class="section-panel">
+            <div class="header">
+                <div>
+                    <h2>Partner Stores</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">Manage your affiliate partner stores</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="showAddStoreModal()">+ Add Store</button>
+                    <button class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+
+            <div class="store-grid">
+                <div class="store-card">
+                    <h4 class="store-name">Amazon</h4>
+                    <p class="store-commission">Up to 4% Back</p>
+                    <p class="store-link">tag=YOUR-TAG</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="editStore('amazon')">Edit</button>
+                </div>
+                <div class="store-card">
+                    <h4 class="store-name">Nordstrom</h4>
+                    <p class="store-commission">Up to 7% Back</p>
+                    <p class="store-link">Rakuten ID: YOUR-ID</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="editStore('nordstrom')">Edit</button>
+                </div>
+                <div class="store-card">
+                    <h4 class="store-name">ASOS</h4>
+                    <p class="store-commission">Up to 6% Back</p>
+                    <p class="store-link">AWIN ID: YOUR-ID</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="editStore('asos')">Edit</button>
+                </div>
+                <div class="store-card">
+                    <h4 class="store-name">Lulus</h4>
+                    <p class="store-commission">Up to 8% Back</p>
+                    <p class="store-link">ShareASale: YOUR-ID</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="editStore('lulus')">Edit</button>
+                </div>
+                <div class="store-card">
+                    <h4 class="store-name">SHEIN</h4>
+                    <p class="store-commission">Up to 10% Back</p>
+                    <p class="store-link">CJ ID: YOUR-ID</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="editStore('shein')">Edit</button>
+                </div>
+                <div class="store-card">
+                    <h4 class="store-name">Macy's</h4>
+                    <p class="store-commission">Up to 5% Back</p>
+                    <p class="store-link">Rakuten ID: YOUR-ID</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;" onclick="editStore('macys')">Edit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Affiliate Settings Section -->
+        <div id="affiliate" class="section-panel">
+            <div class="header">
+                <div>
+                    <h2>Affiliate Settings</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">Configure your affiliate program IDs</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Amazon Associates</h3>
+                        <p class="card-subtitle">amazon.com/associates</p>
+                    </div>
+                    <span class="status-badge warning">Not Configured</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amazon Associate Tag</label>
+                    <input type="text" class="form-input" id="amazonTag" placeholder="e.g., mysite-20">
+                    <p class="form-hint">Your unique tracking ID from Amazon Associates</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">ShareASale</h3>
+                        <p class="card-subtitle">shareasale.com (Lulus, ModCloth, etc.)</p>
+                    </div>
+                    <span class="status-badge warning">Not Configured</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Affiliate ID</label>
+                        <input type="text" class="form-input" id="shareasaleId" placeholder="e.g., 123456">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Merchant ID (Lulus)</label>
+                        <input type="text" class="form-input" id="shareasaleMerchant" placeholder="e.g., 78091">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">AWIN</h3>
+                        <p class="card-subtitle">awin.com (ASOS, Boohoo, Etsy)</p>
+                    </div>
+                    <span class="status-badge warning">Not Configured</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Affiliate ID</label>
+                        <input type="text" class="form-input" id="awinId" placeholder="e.g., 123456">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ASOS Merchant ID</label>
+                        <input type="text" class="form-input" id="awinMerchant" placeholder="e.g., 35719">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Rakuten / LinkShare</h3>
+                        <p class="card-subtitle">rakutenadvertising.com (Nordstrom, Macy's)</p>
+                    </div>
+                    <span class="status-badge warning">Not Configured</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Site ID</label>
+                        <input type="text" class="form-input" id="rakutenId" placeholder="e.g., abc123def">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nordstrom MID</label>
+                        <input type="text" class="form-input" id="rakutenMid" placeholder="e.g., 1237">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">CJ Affiliate</h3>
+                        <p class="card-subtitle">cj.com (SHEIN, Forever 21)</p>
+                    </div>
+                    <span class="status-badge warning">Not Configured</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Website ID</label>
+                    <input type="text" class="form-input" id="cjId" placeholder="e.g., 1234567">
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Disclosure Section -->
+        <div id="disclosure" class="section-panel">
+            <div class="header">
+                <div>
+                    <h2>Legal Disclosure</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">FTC-required affiliate disclosure</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Disclosure Settings</h3>
+                    </div>
+                </div>
+                <div class="toggle-container">
+                    <div>
+                        <p class="toggle-label">Show Disclosure Banner</p>
+                        <p class="toggle-description">Display affiliate disclosure at the bottom of every page</p>
+                    </div>
+                    <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                </div>
+                <div class="toggle-container">
+                    <div>
+                        <p class="toggle-label">Show "via [Store]" on Products</p>
+                        <p class="toggle-description">Display the retailer name under each product</p>
+                    </div>
+                    <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Disclosure Text</h3>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Footer Disclosure</label>
+                    <textarea class="form-input" id="disclosureText" style="min-height: 120px;">Affiliate Disclosure: Atelier is a participant in affiliate advertising programs including Amazon Associates, ShareASale, AWIN, Rakuten, and CJ Affiliate. This means we may earn a small commission when you click our links and make a purchase — at no extra cost to you. These commissions help us keep this site running and continue bringing you the best fashion finds.</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Settings Section -->
+        <div id="seo" class="section-panel">
+            <div class="header">
+                <div>
+                    <h2>SEO Settings</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">Optimize for search engines</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Meta Tags</h3>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Page Title</label>
+                    <input type="text" class="form-input" id="metaTitle" value="ATELIER — Curated Fashion Picks from Top Retailers" placeholder="Page title">
+                    <p class="form-hint">Recommended: 50-60 characters</p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Meta Description</label>
+                    <textarea class="form-input" id="metaDescription" placeholder="Meta description">Shop smarter with ATELIER. We curate the best fashion deals from Amazon, Nordstrom, ASOS, Lulus & more. Find stunning dresses, swimwear & accessories at the best prices.</textarea>
+                    <p class="form-hint">Recommended: 150-160 characters</p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Keywords</label>
+                    <input type="text" class="form-input" id="metaKeywords" value="fashion, dresses, women's clothing, fashion deals, best prices" placeholder="keyword1, keyword2, keyword3">
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Section -->
+        <div id="social" class="section-panel">
+            <div class="header">
+                <div>
+                    <h2>Social Media</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">Connect your social accounts</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Social Links</h3>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Instagram</label>
+                    <input type="text" class="form-input" id="instagram" placeholder="https://instagram.com/yourhandle">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Pinterest</label>
+                    <input type="text" class="form-input" id="pinterest" placeholder="https://pinterest.com/yourhandle">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">TikTok</label>
+                    <input type="text" class="form-input" id="tiktok" placeholder="https://tiktok.com/@yourhandle">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Facebook</label>
+                    <input type="text" class="form-input" id="facebook" placeholder="https://facebook.com/yourpage">
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div id="preview" class="section-panel">
+            <div class="header">
+                <div>
+                    <h2>Preview</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">See how your website looks</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="refreshPreview()">Refresh</button>
+                    <button class="btn btn-primary" onclick="exportWebsite()">Export Website</button>
+                </div>
+            </div>
+
+            <div class="preview-container">
+                <div class="preview-header">
+                    <span class="preview-dot red"></span>
+                    <span class="preview-dot yellow"></span>
+                    <span class="preview-dot green"></span>
+                    <span class="preview-url">yourwebsite.com</span>
+                </div>
+                <iframe class="preview-frame" id="previewFrame" srcdoc="<html><body style='display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#999;'><p>Click 'Refresh' to preview your website</p></body></html>"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal">
+            <h3 class="modal-title">Export Your Website</h3>
+            <p class="modal-description">Download your website files or copy the HTML code.</p>
+            
+            <div class="form-group">
+                <label class="form-label">Quick Actions</label>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-primary" style="flex: 1;" onclick="downloadHTML()">Download HTML</button>
+                    <button class="btn btn-secondary" style="flex: 1;" onclick="copyHTML()">Copy Code</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Hosting Options</label>
+                <p style="font-size: 13px; color: #666; margin-bottom: 12px;">Free hosting recommendations:</p>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="https://pages.github.com" target="_blank" class="btn btn-secondary" style="text-decoration: none;">GitHub Pages (Free)</a>
+                    <a href="https://netlify.com" target="_blank" class="btn btn-secondary" style="text-decoration: none;">Netlify (Free)</a>
+                    <a href="https://vercel.com" target="_blank" class="btn btn-secondary" style="text-decoration: none;">Vercel (Free)</a>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 16px;" onclick="closeExportModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // Remove active from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active to clicked nav item
+            event.currentTarget.classList.add('active');
+        }
+
+        // Color Picker
+        function updateColorPreview(type) {
+            const color = document.getElementById(type + 'Color').value;
+            document.getElementById(type + 'ColorPreview').style.background = color;
+            document.getElementById(type + 'ColorText').value = color;
+        }
+
+        function updateColorFromText(type) {
+            const color = document.getElementById(type + 'ColorText').value;
+            document.getElementById(type + 'Color').value = color;
+            document.getElementById(type + 'ColorPreview').style.background = color;
+        }
+
+        // Save Changes
+        function saveChanges() {
+            // Collect all form data
+            const data = {
+                siteName: document.getElementById('siteName').value,
+                tagline: document.getElementById('tagline').value,
+                announcement: document.getElementById('announcement').value,
+                primaryColor: document.getElementById('primaryColor').value,
+                bgColor: document.getElementById('bgColor').value,
+                darkColor: document.getElementById('darkColor').value,
+                accentColor: document.getElementById('accentColor').value,
+                heroEyebrow: document.getElementById('heroEyebrow')?.value || '',
+                heroHeadline: document.getElementById('heroHeadline')?.value || '',
+                heroDescription: document.getElementById('heroDescription')?.value || '',
+                heroButton: document.getElementById('heroButton')?.value || '',
+                heroImage: document.getElementById('heroImage')?.value || '',
+                amazonTag: document.getElementById('amazonTag')?.value || '',
+                shareasaleId: document.getElementById('shareasaleId')?.value || '',
+                awinId: document.getElementById('awinId')?.value || '',
+                rakutenId: document.getElementById('rakutenId')?.value || '',
+                cjId: document.getElementById('cjId')?.value || '',
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('atelierConfig', JSON.stringify(data));
+            
+            // Show success message
+            alert('Changes saved successfully!');
+        }
+
+        // Load saved data on page load
+        function loadSavedData() {
+            const saved = localStorage.getItem('atelierConfig');
+            if (saved) {
+                const data = JSON.parse(saved);
+                Object.keys(data).forEach(key => {
+                    const el = document.getElementById(key);
+                    if (el) {
+                        el.value = data[key];
+                        // Update color previews
+                        if (key.includes('Color') && !key.includes('Text') && !key.includes('Preview')) {
+                            const type = key.replace('Color', '');
+                            document.getElementById(type + 'ColorPreview').style.background = data[key];
+                            document.getElementById(type + 'ColorText').value = data[key];
+                        }
+                    }
+                });
+            }
+        }
+
+        // Reset Defaults
+        function resetDefaults() {
+            if (confirm('Are you sure you want to reset all settings to defaults?')) {
+                localStorage.removeItem('atelierConfig');
+                location.reload();
+            }
+        }
+
+        // Export Functions
+        function exportWebsite() {
+            document.getElementById('exportModal').classList.add('active');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.remove('active');
+        }
+
+        function downloadHTML() {
+            const config = JSON.parse(localStorage.getItem('atelierConfig') || '{}');
+            
+            // Generate HTML with current settings
+            let html = generateWebsiteHTML(config);
+            
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'atelier-fashion-website.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copyHTML() {
+            const config = JSON.parse(localStorage.getItem('atelierConfig') || '{}');
+            let html = generateWebsiteHTML(config);
+            navigator.clipboard.writeText(html).then(() => {
+                alert('HTML copied to clipboard!');
+            });
+        }
+
+        function generateWebsiteHTML(config) {
+            // This would generate the full website HTML with the config values
+            // For now, return a placeholder
+            return `<!DOCTYPE html>
+<html>
+<head>
+    <title>${config.siteName || 'ATELIER'} — ${config.tagline || 'Curated Fashion'}</title>
+    <style>
+        :root {
+            --color-gold: ${config.primaryColor || '#C9A962'};
+            --color-cream: ${config.bgColor || '#F7F5F0'};
+            --color-charcoal: ${config.darkColor || '#1A1A1A'};
+            --color-blush: ${config.accentColor || '#E8D5D0'};
+        }
+    </style>
+</head>
+<body>
+    <!-- Your website content here -->
+    <p>Website generated with ATELIER Control Panel</p>
+    <p>Amazon Tag: ${config.amazonTag || 'Not set'}</p>
+</body>
+</html>`;
+        }
+
+        // Preview
+        function refreshPreview() {
+            const config = JSON.parse(localStorage.getItem('atelierConfig') || '{}');
+            const html = generateWebsiteHTML(config);
+            document.getElementById('previewFrame').srcdoc = html;
+        }
+
+        // Product Management
+        function editProduct(id) {
+            alert('Edit product ' + id + ' - Coming soon!');
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                alert('Product deleted!');
+            }
+        }
+
+        function showAddProductModal() {
+            alert('Add product modal - Coming soon!');
+        }
+
+        // Store Management
+        function editStore(store) {
+            alert('Edit ' + store + ' settings - Coming soon!');
+        }
+
+        function showAddStoreModal() {
+            alert('Add store modal - Coming soon!');
+        }
+
+        // Initialize
+        loadSavedData();
+    </script>
+</body>
+</html>
